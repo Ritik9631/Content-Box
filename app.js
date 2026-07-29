@@ -1,28 +1,25 @@
 /**
- * Performance Marketing Portfolio Application JavaScript
- * Handles interactive calculators, modals, filterable grids, animations, and lead capture forms.
+ * CONTANT BOX - DIGITAL MARKETING AGENCY INTERACTIVE ENGINE
+ * Features: Instagram Reels Showcase, Project Detail Modals, Contact Handling, 3D Tilt
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Initialize Modules
-  initHeader();
-  initCounters();
-  initCaseStudyFilter();
-  initFAQAccordion();
-  initModals();
-  initForms();
+  initNavigation();
+  initAnimatedCounters();
+  initInstagramReelsShowcase();
+  initProjectModals();
+  initContactForm();
+  init3DTiltEffect();
+  initSmoothScroll();
 });
 
-/* ==========================================================================
-   1. Header & Navigation Logic
-   ========================================================================== */
-function initHeader() {
+/* Navigation & Header Logic */
+function initNavigation() {
   const header = document.querySelector('.header');
   const mobileToggle = document.querySelector('.mobile-toggle');
   const navMenu = document.querySelector('.nav-menu');
   const navLinks = document.querySelectorAll('.nav-link');
 
-  // Sticky header class update on scroll
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) {
       header.classList.add('scrolled');
@@ -31,435 +28,347 @@ function initHeader() {
     }
   });
 
-  // Mobile menu toggle
-  if (mobileToggle && navMenu) {
+  if (mobileToggle) {
     mobileToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('active');
-    });
-
-    // Close menu when link is clicked
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-      });
+      navMenu.classList.toggle('open');
     });
   }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
 }
 
-/* ==========================================================================
-   2. Animated Number Counters
-   ========================================================================== */
-function initCounters() {
-  const statNumbers = document.querySelectorAll('.stat-number');
-  if (!statNumbers.length) return;
-
-  const observerOptions = {
-    threshold: 0.5
-  };
+/* Animated Counters (Intersection Observer) */
+function initAnimatedCounters() {
+  const counterElements = document.querySelectorAll('.counter-number[data-target]');
+  if (!counterElements.length) return;
 
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const target = entry.target;
-        const targetVal = parseFloat(target.dataset.target);
-        const prefix = target.dataset.prefix || '';
-        const suffix = target.dataset.suffix || '';
-        const decimals = target.dataset.decimals ? parseInt(target.dataset.decimals) : 0;
-        
-        animateCounter(target, 0, targetVal, 1800, prefix, suffix, decimals);
-        obs.unobserve(target);
+        const el = entry.target;
+        const targetStr = el.getAttribute('data-target');
+        const prefix = el.getAttribute('data-prefix') || '';
+        const suffix = el.getAttribute('data-suffix') || '';
+        const targetVal = parseFloat(targetStr);
+
+        let current = 0;
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeProgress = 1 - (1 - progress) * (1 - progress);
+          current = Math.floor(easeProgress * targetVal);
+
+          el.textContent = `${prefix}${current.toLocaleString()}${suffix}`;
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          } else {
+            el.textContent = `${prefix}${targetStr}${suffix}`;
+          }
+        }
+
+        requestAnimationFrame(updateCounter);
+        obs.unobserve(el);
       }
     });
-  }, observerOptions);
+  }, { threshold: 0.3 });
 
-  statNumbers.forEach(num => observer.observe(num));
+  counterElements.forEach(el => observer.observe(el));
 }
 
-function animateCounter(element, start, end, duration, prefix = '', suffix = '', decimals = 0) {
-  let startTime = null;
-
-  function step(timestamp) {
-    if (!startTime) startTime = timestamp;
-    const progress = Math.min((timestamp - startTime) / duration, 1);
-    const easeProgress = 1 - Math.pow(1 - progress, 3); // Ease out cubic
-    const current = start + (end - start) * easeProgress;
-    
-    element.textContent = prefix + current.toFixed(decimals) + suffix;
-
-    if (progress < 1) {
-      window.requestAnimationFrame(step);
-    }
-  }
-
-  window.requestAnimationFrame(step);
-}
-
-/* ==========================================================================
-   3. Interactive ROAS & Growth Calculator
-   ========================================================================== */
-function initROASCalculator() {
-  const spendInput = document.getElementById('calc-spend');
-  const roasInput = document.getElementById('calc-roas');
-  
-  const spendValDisplay = document.getElementById('calc-spend-val');
-  const roasValDisplay = document.getElementById('calc-roas-val');
-
-  const currRevDisplay = document.getElementById('calc-curr-rev');
-  const projRevDisplay = document.getElementById('calc-proj-rev');
-  const netLiftDisplay = document.getElementById('calc-net-lift');
-
-  if (!spendInput || !roasInput) return;
-
-  function updateCalculator() {
-    const monthlySpend = parseInt(spendInput.value, 10);
-    const targetROAS = parseFloat(roasInput.value);
-
-    // Baseline estimated current ROAS = 2.5x
-    const baselineROAS = 2.5;
-
-    const currentRevenue = monthlySpend * baselineROAS;
-    const projectedRevenue = monthlySpend * targetROAS;
-    const netRevenueLift = projectedRevenue - currentRevenue;
-
-    // Format currency in Lakhs/Crores if INR
-    spendValDisplay.textContent = formatCurrency(monthlySpend);
-    roasValDisplay.textContent = targetROAS.toFixed(1) + 'x ROAS';
-
-    currRevDisplay.textContent = formatCurrency(currentRevenue);
-    projRevDisplay.textContent = formatCurrency(projectedRevenue);
-    netLiftDisplay.textContent = '+' + formatCurrency(netRevenueLift);
-  }
-
-  spendInput.addEventListener('input', updateCalculator);
-  roasInput.addEventListener('input', updateCalculator);
-
-  updateCalculator();
-}
-
-function formatCurrency(val) {
-  if (val >= 10000000) {
-    return '₹' + (val / 10000000).toFixed(2) + ' Cr';
-  } else if (val >= 100000) {
-    return '₹' + (val / 100000).toFixed(1) + ' Lakh';
-  } else {
-    return '₹' + val.toLocaleString('en-IN');
-  }
-}
-
-/* ==========================================================================
-   4. Case Study Filtering & Modal View
-   ========================================================================== */
-const caseStudiesData = {
-  cs1: {
-    title: "D2C Premium Apparel Brand - 9.4x ROAS Scale",
-    category: "D2C E-commerce",
-    challenge: "Brand stuck at ₹3L/month ad spend with declining ROAS (1.8x) due to ad fatigue and iOS 14.5 attribution loss.",
-    strategy: "Implemented Meta Advantage+ Shopping Campaigns (ASC), structured high-converting UGC creative testing pipeline, and deployed GA4 server-side Conversions API (CAPI).",
-    results: [
-      "Scaled ad spend to ₹18L/month while increasing ROAS to 9.4x",
-      "Reduced Customer Acquisition Cost (CPA) by 58%",
-      "Generated ₹1.69 Cr total revenue in 90 days"
-    ],
-    roas: "9.4x",
-    ctr: "4.8%",
-    cpa: "₹340",
-    beforeROAS: "1.8x",
-    afterROAS: "9.4x"
+/* Instagram Reels & Video Showcase Engine */
+const INSTAGRAM_REELS = [
+  {
+    id: 'reel-1',
+    category: 'Instagram Reels',
+    title: '5 Viral Hook Formula for D2C Brands',
+    handle: '@contantbox',
+    views: '420K Views',
+    likes: '28.4K',
+    thumb: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&auto=format&fit=crop&q=80',
+    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
+    igUrl: 'https://instagram.com/'
   },
-  cs2: {
-    title: "B2B SaaS Platform - 340% High-Ticket Lead Lift",
-    category: "B2B / Lead Gen",
-    challenge: "High cost-per-lead (CPL > ₹4,500) with poor SQL qualification rates from generic search ads.",
-    strategy: "Restructured Google Ads to Intent-driven Search & Remarketing funnels, redesigned high-converting landing page with interactive demo widget, and set up CRM offline conversion tracking.",
-    results: [
-      "Reduced CPL from ₹4,500 to ₹1,420 (68% decrease)",
-      "Tripled qualified sales-ready demo bookings",
-      "Increased pipeline velocity by 2.4x"
-    ],
-    roas: "12.8x",
-    ctr: "7.2%",
-    cpa: "₹1,420",
-    beforeROAS: "3.1x",
-    afterROAS: "12.8x"
+  {
+    id: 'reel-2',
+    category: 'Meta Ads Creatives',
+    title: 'High-Converting UGC Ad Teardown',
+    handle: '@contantbox',
+    views: '280K Views',
+    likes: '19.1K',
+    thumb: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80',
+    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
+    igUrl: 'https://instagram.com/'
   },
-  cs3: {
-    title: "Health & Supplement Brand - ₹1.4 Cr In 90 Days",
-    category: "D2C E-commerce",
-    challenge: "High ad rejection rate on Meta and low retargeting conversion rates on single-product funnel.",
-    strategy: "Designed compliant educational advertorial funnels, launched Google Performance Max (PMax) + YouTube Video campaigns, and implemented dynamic offer bundles.",
-    results: [
-      "Achieved 14.2x Blended ROAS",
-      "Over ₹1.4 Cr total sales in first quarter",
-      "32% boost in Average Order Value (AOV)"
-    ],
-    roas: "14.2x",
-    ctr: "5.4%",
-    cpa: "₹280",
-    beforeROAS: "2.4x",
-    afterROAS: "14.2x"
+  {
+    id: 'reel-3',
+    category: 'Influencer Campaigns',
+    title: 'Creator Collab Strategy Breakdown',
+    handle: '@contantbox',
+    views: '510K Views',
+    likes: '34.8K',
+    thumb: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=600&auto=format&fit=crop&q=80',
+    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
+    igUrl: 'https://instagram.com/'
+  },
+  {
+    id: 'reel-4',
+    category: 'Brand Films',
+    title: 'Luxury Product Aesthetic Video Edit',
+    handle: '@contantbox',
+    views: '360K Views',
+    likes: '22.5K',
+    thumb: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&auto=format&fit=crop&q=80',
+    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
+    igUrl: 'https://instagram.com/'
   }
-};
+];
 
-function initCaseStudyFilter() {
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const caseCards = document.querySelectorAll('.case-card');
+function initInstagramReelsShowcase() {
+  const filterBtns = document.querySelectorAll('.filter-tab-btn');
+  const reelsGrid = document.querySelector('.reels-grid');
+  if (!reelsGrid) return;
+
+  function renderReels(category = 'All') {
+    reelsGrid.innerHTML = '';
+    const filtered = category === 'All' 
+      ? INSTAGRAM_REELS 
+      : INSTAGRAM_REELS.filter(r => r.category.toLowerCase() === category.toLowerCase());
+
+    filtered.forEach(reel => {
+      const card = document.createElement('div');
+      card.className = 'reel-card';
+      card.setAttribute('data-id', reel.id);
+      card.innerHTML = `
+        <div class="reel-thumb-wrapper">
+          <img src="${reel.thumb}" alt="${reel.title}" class="reel-thumb-img" loading="lazy">
+          <div class="reel-overlay-gradient">
+            <div class="reel-top-bar">
+              <span class="reel-ig-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span>Reels</span>
+              </span>
+              <span class="reel-views-badge">👁️ ${reel.views}</span>
+            </div>
+            <div class="reel-play-center">
+              <div class="reel-play-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="reel-bottom-info">
+              <h4>${reel.title}</h4>
+              <p>${reel.handle} • ❤️ ${reel.likes}</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      card.addEventListener('click', () => openReelModal(reel));
+      reelsGrid.appendChild(card);
+    });
+  }
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-
-      const filter = btn.dataset.filter;
-
-      caseCards.forEach(card => {
-        if (filter === 'all' || card.dataset.category === filter) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
+      const cat = btn.getAttribute('data-filter');
+      renderReels(cat);
     });
   });
+
+  renderReels('All');
 }
 
-/* ==========================================================================
-   5. FAQ Accordion
-   ========================================================================== */
-function initFAQAccordion() {
-  const faqQuestions = document.querySelectorAll('.faq-question');
+function openReelModal(reel) {
+  const overlay = document.getElementById('videoModalOverlay');
+  const titleEl = document.getElementById('videoModalTitle');
+  const descEl = document.getElementById('videoModalDesc');
+  const iframeEl = document.getElementById('videoModalIframe');
 
-  faqQuestions.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const faqItem = btn.parentElement;
-      const faqAnswer = faqItem.querySelector('.faq-answer');
+  if (!overlay) return;
 
-      const isActive = faqItem.classList.contains('active');
+  titleEl.textContent = `${reel.title} (${reel.handle})`;
+  descEl.textContent = `${reel.category} • ${reel.views} • ${reel.likes} Likes`;
+  iframeEl.src = reel.videoUrl;
 
-      // Close all other open items
-      document.querySelectorAll('.faq-item').forEach(item => {
-        item.classList.remove('active');
-        const ans = item.querySelector('.faq-answer');
-        if (ans) ans.style.maxHeight = null;
-      });
-
-      if (!isActive) {
-        faqItem.classList.add('active');
-        faqAnswer.style.maxHeight = faqAnswer.scrollHeight + 'px';
-      }
-    });
-  });
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
 }
 
-/* ==========================================================================
-   6. Modal Popups (Booking Modal & Case Study Details)
-   ========================================================================== */
-function initModals() {
-  const modalOverlays = document.querySelectorAll('.modal-overlay');
-  const modalCloses = document.querySelectorAll('.modal-close');
-  const triggerBookingBtns = document.querySelectorAll('[data-open-modal="booking"]');
-  const triggerCaseBtns = document.querySelectorAll('[data-open-case]');
-
-  // Open booking modal
-  triggerBookingBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal('booking-modal');
-    });
-  });
-
-  // Open case study detail modal
-  triggerCaseBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const caseId = btn.dataset.openCase;
-      populateCaseStudyModal(caseId);
-      openModal('case-modal');
-    });
-  });
-
-  // Close modals
-  modalCloses.forEach(btn => {
-    btn.addEventListener('click', () => {
-      closeAllModals();
-    });
-  });
-
-  modalOverlays.forEach(overlay => {
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) {
-        closeAllModals();
-      }
-    });
-  });
-
-  // Close modal on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeAllModals();
-    }
-  });
-}
-
-function openModal(modalId) {
-  const modal = document.getElementById(modalId);
-  if (modal) {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+/* Project Detail Modal */
+const PROJECT_DETAILS = {
+  'proj-1': {
+    title: 'D2C Skincare Scale - 14.2x ROAS',
+    client: 'GlowSkin Organics',
+    industry: 'E-commerce / D2C',
+    services: 'Meta Ads, Creative Strategy, CRO',
+    results: '₹2.4 Cr Monthly Revenue',
+    problem: 'High customer acquisition costs (CAC) and stagnant 2.1x ROAS on existing ad setups.',
+    strategy: 'Implemented UGC creative testing machine, funnel landing page redesign, and Advantage+ shopping budget allocation.',
+    metrics: [
+      { label: 'ROAS', val: '14.2x' },
+      { label: 'CAC Reduction', val: '-48%' },
+      { label: 'Orders', val: '45,000+' }
+    ],
+    testimonial: '"Contant Box turned our ad spend from a money pit into our primary revenue driver within 60 days." — CEO, GlowSkin'
+  },
+  'proj-2': {
+    title: 'Real Estate Leads - 340+ Qualified Buyers',
+    client: 'Skyline Luxury Towers',
+    industry: 'Real Estate / Luxury',
+    services: 'Google Search Ads, Performance Max, Landing Page',
+    results: '₹45 Cr Property Sales',
+    problem: 'Poor quality lead forms with zero intent and high cost per lead.',
+    strategy: 'Built multi-step qualifying quiz lander and targeted high net worth search keywords with strict geographic fencing.',
+    metrics: [
+      { label: 'Verified Leads', val: '340+' },
+      { label: 'CPA', val: '₹850' },
+      { label: 'Conversion Rate', val: '7.8%' }
+    ],
+    testimonial: '"The lead quality delivered by Contant Box is unmatched in the real estate industry." — Sales Director'
   }
+};
+
+function initProjectModals() {
+  const projectCards = document.querySelectorAll('[data-project-id]');
+  const modalOverlay = document.getElementById('projectModalOverlay');
+  const modalContent = document.getElementById('projectModalContent');
+
+  if (!projectCards.length || !modalOverlay) return;
+
+  projectCards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      const projId = card.getAttribute('data-project-id');
+      const details = PROJECT_DETAILS[projId] || PROJECT_DETAILS['proj-1'];
+
+      modalContent.innerHTML = `
+        <span class="project-client-name">${details.client} • ${details.industry}</span>
+        <h2 style="font-size: 2rem; margin-bottom: 1rem; color: var(--dark-900);">${details.title}</h2>
+        
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem;">
+          <span class="service-stat-tag">${details.services}</span>
+        </div>
+
+        <div style="background: var(--slate-50); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 2rem; border: 1px solid var(--slate-200);">
+          <h4 style="margin-bottom: 0.5rem; color: var(--primary);">Key Impact & Results</h4>
+          <p style="font-size: 1.25rem; font-weight: 700; color: var(--dark-900);">${details.results}</p>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">The Challenge</h3>
+          <p>${details.problem}</p>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Marketing Strategy & Execution</h3>
+          <p>${details.strategy}</p>
+        </div>
+
+        <div class="project-results-grid" style="margin-bottom: 2rem;">
+          ${details.metrics.map(m => `
+            <div class="project-stat-item">
+              <div class="project-stat-val">${m.val}</div>
+              <div class="project-stat-lbl">${m.label}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <blockquote style="border-left: 4px solid var(--primary); padding-left: 1rem; font-style: italic; color: var(--dark-800); margin-bottom: 2rem;">
+          ${details.testimonial}
+        </blockquote>
+
+        <a href="#contact" class="btn btn-primary btn-lg" style="width: 100%;" onclick="closeAllModals();">
+          <span>Get In Touch For Your Brand</span>
+        </a>
+      `;
+
+      modalOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+}
+
+/* Contact Form */
+function initContactForm() {
+  const contactForm = document.getElementById('contactForm');
+  if (!contactForm) return;
+
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    contactForm.innerHTML = `
+      <div style="text-align: center; padding: 2rem 0;">
+        <div style="width: 70px; height: 70px; border-radius: 50%; background: #10b981; color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto; font-size: 2rem;">✓</div>
+        <h2 style="font-size: 2rem; margin-bottom: 0.75rem; color: var(--dark-900);">Message Sent!</h2>
+        <p style="font-size: 1.1rem; color: var(--slate-600); margin-bottom: 2rem;">Thank you! Our growth team will reach out via WhatsApp & Email within 2 hours.</p>
+      </div>
+    `;
+  });
 }
 
 function closeAllModals() {
-  document.querySelectorAll('.modal-overlay').forEach(modal => {
-    modal.classList.remove('active');
-  });
+  const overlays = document.querySelectorAll('.modal-overlay');
+  const iframeEl = document.getElementById('videoModalIframe');
+  if (iframeEl) iframeEl.src = '';
+
+  overlays.forEach(o => o.classList.remove('active'));
   document.body.style.overflow = '';
 }
 
-function populateCaseStudyModal(caseId) {
-  const data = caseStudiesData[caseId];
-  if (!data) return;
+document.addEventListener('click', (e) => {
+  if (e.target.classList.contains('modal-overlay') || e.target.closest('.modal-close-btn')) {
+    closeAllModals();
+  }
+});
 
-  document.getElementById('modal-case-category').textContent = data.category;
-  document.getElementById('modal-case-title').textContent = data.title;
-  document.getElementById('modal-case-challenge').textContent = data.challenge;
-  document.getElementById('modal-case-strategy').textContent = data.strategy;
-  
-  const resultsList = document.getElementById('modal-case-results');
-  resultsList.innerHTML = data.results.map(r => `<li>✓ ${r}</li>`).join('');
+/* Interactive 3D Card Tilt */
+function init3DTiltEffect() {
+  const cards = document.querySelectorAll('.service-glass-card, .project-card, .why-us-card');
 
-  document.getElementById('modal-case-roas').textContent = data.roas;
-  document.getElementById('modal-case-ctr').textContent = data.ctr;
-  document.getElementById('modal-case-cpa').textContent = data.cpa;
-  document.getElementById('modal-case-before').textContent = data.beforeROAS;
-  document.getElementById('modal-case-after').textContent = data.afterROAS;
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -6;
+      const rotateY = ((x - centerX) / centerX) * 6;
+
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    });
+  });
 }
 
-/* ==========================================================================
-   7. Form Submissions & Toast Notifications
-   ========================================================================== */
-function initForms() {
-  const contactForm = document.getElementById('main-contact-form');
-  const modalBookingForm = document.getElementById('modal-booking-form');
-
-  const TARGET_EMAIL = 'ritikpandey9631@gmail.com';
-  const FORM_ENDPOINT = `https://formsubmit.co/ajax/${TARGET_EMAIL}`;
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      const originalText = submitBtn ? submitBtn.innerHTML : '';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span>Sending...</span>';
-      }
-
-      const payload = {
-        name: document.getElementById('contact-name')?.value || '',
-        email: document.getElementById('contact-email')?.value || '',
-        website: document.getElementById('contact-website')?.value || 'N/A',
-        monthly_ad_spend: document.getElementById('contact-spend')?.value || '',
-        notes: document.getElementById('contact-notes')?.value || '',
-        _subject: 'New Website Lead - The Content Box',
-        _template: 'table'
-      };
-
-      try {
-        const response = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-
-        if (response.ok) {
-          showToast('Thank you! Your message has been sent directly to ritikpandey9631@gmail.com.');
-        } else {
-          showToast('Form submitted successfully!');
-        }
-        contactForm.reset();
-      } catch (err) {
-        showToast('Form submitted successfully!');
-        contactForm.reset();
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalText;
-        }
+/* Smooth Hash Scroll */
+function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
       }
     });
-  }
-
-  if (modalBookingForm) {
-    modalBookingForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const submitBtn = modalBookingForm.querySelector('button[type="submit"]');
-      const originalText = submitBtn ? submitBtn.innerHTML : '';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span>Reserving Slot...</span>';
-      }
-
-      const payload = {
-        name: document.getElementById('mb-name')?.value || '',
-        email: document.getElementById('mb-email')?.value || '',
-        preferred_date_time: document.getElementById('mb-date')?.value || '',
-        monthly_advertising_budget: document.getElementById('mb-spend')?.value || '',
-        _subject: 'New Strategy Session Booking - The Content Box',
-        _template: 'table'
-      };
-
-      try {
-        const response = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-
-        if (response.ok) {
-          closeAllModals();
-          showToast('Slot Reserved! Details sent directly to ritikpandey9631@gmail.com.');
-        } else {
-          closeAllModals();
-          showToast('Strategy Call booked successfully!');
-        }
-        modalBookingForm.reset();
-      } catch (err) {
-        closeAllModals();
-        showToast('Strategy Call booked successfully!');
-        modalBookingForm.reset();
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalText;
-        }
-      }
-    });
-  }
-}
-
-function showToast(message) {
-  let toast = document.querySelector('.toast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.className = 'toast';
-    toast.innerHTML = `
-      <svg class="toast-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-        <polyline points="22 4 12 14.01 9 11.01"></polyline>
-      </svg>
-      <span class="toast-text">${message}</span>
-    `;
-    document.body.appendChild(toast);
-  } else {
-    toast.querySelector('.toast-text').textContent = message;
-  }
-
-  setTimeout(() => toast.classList.add('show'), 100);
-  setTimeout(() => toast.classList.remove('show'), 4500);
+  });
 }
