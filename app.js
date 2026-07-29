@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Modules
   initHeader();
   initCounters();
-  initROASCalculator();
   initCaseStudyFilter();
   initFAQAccordion();
   initModals();

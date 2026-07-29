@@ -41,7 +41,6 @@
         <a href="#services" class="nav-link">Services</a>
         <a href="#case-studies" class="nav-link">Case Studies</a>
         <a href="#process" class="nav-link">Process</a>
-        <a href="#calculator" class="nav-link">ROAS Calculator</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#faq" class="nav-link">FAQ</a>
       </nav>
@@ -211,67 +210,6 @@
     </div>
   </section>
 
-  <!-- ==================== ROAS & GROWTH CALCULATOR ==================== -->
-  <section id="calculator" class="section section-alt">
-    <div class="container">
-      <div class="section-header text-center">
-        <div class="badge badge-success">Interactive Tool</div>
-        <h2>Estimate Your <span class="highlight">Revenue Unlock</span></h2>
-        <p>Use this ROAS growth calculator to see how optimizing your paid ads funnel can increase your monthly sales
-          and net profitability.</p>
-      </div>
-
-      <div class="calc-card">
-        <div class="calc-controls">
-          <div class="control-group">
-            <label for="calc-spend">
-              <span>Current Monthly Ad Spend</span>
-              <span class="value" id="calc-spend-val">₹2,00,000</span>
-            </label>
-            <input type="range" id="calc-spend" class="range-slider" min="50000" max="2500000" step="25000"
-              value="200000">
-          </div>
-
-          <div class="control-group">
-            <label for="calc-roas">
-              <span>Target Campaign ROAS</span>
-              <span class="value" id="calc-roas-val">8.5x ROAS</span>
-            </label>
-            <input type="range" id="calc-roas" class="range-slider" min="3.0" max="15.0" step="0.5" value="8.5">
-          </div>
-
-          <div
-            style="background-color: var(--primary-light); padding: 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--primary);">
-            <p style="font-size: 0.875rem; color: var(--dark-800); font-weight: 500;">
-              💡 <strong>Pro Tip:</strong> Most scaling brands operate at an initial 2.0x-2.5x ROAS before implementing
-              server-side CAPI tracking and UGC creative testing pipelines.
-            </p>
-          </div>
-        </div>
-
-        <div class="calc-results">
-          <div class="res-metric">
-            <div class="res-label">Current Estimated Sales (at 2.5x ROAS)</div>
-            <div class="res-value" id="calc-curr-rev">₹5.00 Lakh</div>
-          </div>
-
-          <div class="res-metric">
-            <div class="res-label">Projected Sales (With Optimized Funnel)</div>
-            <div class="res-value primary-val" id="calc-proj-rev">₹17.00 Lakh</div>
-          </div>
-
-          <div class="res-metric" style="border-top: 1px solid var(--slate-200); padding-top: 1rem;">
-            <div class="res-label" style="font-weight: 700; color: var(--dark-900);">Net Monthly Revenue Lift</div>
-            <div class="res-value" id="calc-net-lift">+₹12.00 Lakh</div>
-          </div>
-
-          <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" data-open-modal="booking">
-            <span>Claim Your Free Scaling Roadmap</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ==================== SERVICES SECTION ==================== -->
   <section id="services" class="section">
@@ -284,16 +222,79 @@
       </div>
 
       <div class="services-grid">
-        <!-- Service 1 -->
+        <!-- Service 1: Social Media Marketing -->
+        <div class="service-card service-featured">
+          <div class="service-badge">Core Focus</div>
+          <div class="service-icon icon-gradient-purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+          </div>
+          <h3>Social Media Marketing</h3>
+          <p>Strategic organic & paid content creation across Instagram, Facebook, and LinkedIn to build an active community and boost brand authority.</p>
+          <div class="deliverables-list">
+            <div class="deliverable-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Content Strategy & Calendar Planning</span>
+            </div>
+            <div class="deliverable-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>High-Engaging Reels & Graphics</span>
+            </div>
+            <div class="deliverable-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Community Engagement & Growth</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2: Influencer Marketing -->
+        <div class="service-card service-featured">
+          <div class="service-badge badge-orange">High ROI</div>
+          <div class="service-icon icon-gradient-orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <h3>Influencer Marketing</h3>
+          <p>End-to-end influencer partnerships and viral creator campaigns to generate authentic trust, social proof, and high-ROI conversions.</p>
+          <div class="deliverables-list">
+            <div class="deliverable-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Creator Outreach & Vetting</span>
+            </div>
+            <div class="deliverable-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Campaign Briefs & Management</span>
+            </div>
+            <div class="deliverable-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>UGC & Content Licensing Rights</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 3: Meta Ads -->
         <div class="service-card">
-          <div class="service-icon">
+          <div class="service-icon icon-gradient-blue">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
             </svg>
           </div>
           <h3>Meta Ads (FB & Insta)</h3>
-          <p>Full-funnel Meta advertising utilizing Advantage+ Shopping (ASC), dynamic product ads (DPA), custom
-            lookalikes, and rapid UGC creative testing.</p>
+          <p>Full-funnel Meta advertising utilizing Advantage+ Shopping (ASC), dynamic product ads (DPA), custom lookalikes, and rapid UGC creative testing.</p>
           <div class="deliverables-list">
             <div class="deliverable-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -316,17 +317,16 @@
           </div>
         </div>
 
-        <!-- Service 2 -->
+        <!-- Service 4: Google Ads & PMax -->
         <div class="service-card">
-          <div class="service-icon">
+          <div class="service-icon icon-gradient-emerald">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10" />
               <path d="M12 8v8M8 12h8" />
             </svg>
           </div>
           <h3>Google Ads & PMax</h3>
-          <p>Capture high-intent buyers with Google Search, Shopping, YouTube Video, and Performance Max campaigns
-            optimized for high purchase intent.</p>
+          <p>Capture high-intent buyers with Google Search, Shopping, YouTube Video, and Performance Max campaigns optimized for high purchase intent.</p>
           <div class="deliverables-list">
             <div class="deliverable-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -349,78 +349,42 @@
           </div>
         </div>
 
-        <!-- Service 3 -->
+        <!-- Service 5: SEO (Search Engine Optimization) -->
         <div class="service-card">
-          <div class="service-icon">
+          <div class="service-icon icon-gradient-cyan">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <polyline points="11 8 11 11 14 11" />
             </svg>
           </div>
-          <h3>High-Ticket Lead Generation</h3>
-          <p>Turn paid traffic into verified, sales-ready appointments for B2B services, real estate, education, and
-            local high-ticket businesses.</p>
+          <h3>SEO (Search Engine Optimization)</h3>
+          <p>Dominate organic Google search rankings, drive sustained zero-CAC traffic, and build long-term brand search authority.</p>
           <div class="deliverables-list">
             <div class="deliverable-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
-              <span>Interactive Instant Booking Funnels</span>
+              <span>Technical & On-Page SEO Audits</span>
             </div>
             <div class="deliverable-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
-              <span>CRM & Offline Conversion Tracking</span>
+              <span>High-Intent Keyword Strategy & Content</span>
             </div>
             <div class="deliverable-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
-              <span>Automated WhatsApp & Email Follow-ups</span>
+              <span>Authority Backlink & Domain Growth</span>
             </div>
           </div>
         </div>
 
-        <!-- Service 4 -->
+        <!-- Service 6: Website Designing -->
         <div class="service-card">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="12 2 2 7 12 12 22 7 12 2" />
-              <polyline points="2 17 12 22 22 17" />
-              <polyline points="2 12 12 17 22 12" />
-            </svg>
-          </div>
-          <h3>Landing Page Optimization</h3>
-          <p>Custom sales landers and advertorials built specifically to increase conversion rates (CR) and maximize
-            revenue per site visitor.</p>
-          <div class="deliverables-list">
-            <div class="deliverable-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>Conversion Copywriting & Angle Testing</span>
-            </div>
-            <div class="deliverable-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>Sub-Second Page Load Optimization</span>
-            </div>
-            <div class="deliverable-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>Mobile UX Friction Removal</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Service 5 -->
-        <div class="service-card">
-          <div class="service-icon">
+          <div class="service-icon icon-gradient-indigo">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="3" width="20" height="14" rx="2" />
               <line x1="8" y1="21" x2="16" y2="21" />
@@ -451,64 +415,36 @@
           </div>
         </div>
 
-        <!-- Service 6 -->
+        <!-- Service 7: High-Ticket Lead Generation -->
         <div class="service-card">
-          <div class="service-icon">
+          <div class="service-icon icon-gradient-pink">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
             </svg>
           </div>
-          <h3>Social Media Marketing</h3>
-          <p>Strategic organic & paid content creation across Instagram, Facebook, and LinkedIn to build an active community and boost brand authority.</p>
+          <h3>High-Ticket Lead Generation</h3>
+          <p>Turn paid traffic into verified, sales-ready appointments for B2B services, real estate, education, and local high-ticket businesses.</p>
           <div class="deliverables-list">
             <div class="deliverable-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
-              <span>Content Strategy & Calendar Planning</span>
+              <span>Interactive Instant Booking Funnels</span>
             </div>
             <div class="deliverable-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
-              <span>High-Engaging Reels & Graphics</span>
+              <span>CRM & Offline Conversion Tracking</span>
             </div>
             <div class="deliverable-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
-              <span>Community Engagement & Growth</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Service 7 -->
-        <div class="service-card">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-          </div>
-          <h3>Influencer Marketing</h3>
-          <p>End-to-end influencer partnerships and viral creator campaigns to generate authentic trust, social proof, and high-ROI conversions.</p>
-          <div class="deliverables-list">
-            <div class="deliverable-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>Creator Outreach & Vetting</span>
-            </div>
-            <div class="deliverable-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>Campaign Briefs & Management</span>
-            </div>
-            <div class="deliverable-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>UGC & Content Licensing Rights</span>
+              <span>Automated WhatsApp & Email Follow-ups</span>
             </div>
           </div>
         </div>
@@ -1032,7 +968,6 @@
             <a href="#services">Services</a>
             <a href="#case-studies">Case Studies</a>
             <a href="#process">5-Step Process</a>
-            <a href="#calculator">ROAS Calculator</a>
             <a href="#about">About The Content Box</a>
           </div>
         </div>
