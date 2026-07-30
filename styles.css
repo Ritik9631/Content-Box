@@ -286,15 +286,17 @@ img, video {
   right: 0;
   z-index: 1000;
   padding: 1.25rem 0;
+  background: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   transition: all var(--transition-normal);
 }
 
 .header.scrolled {
   padding: 0.85rem 0;
-  background: rgba(248, 250, 252, 0.85);
+  background: #000000;
   backdrop-filter: blur(var(--blur-amount));
-  border-bottom: 1px solid var(--slate-200);
-  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 .nav-container {
@@ -310,7 +312,7 @@ img, video {
   font-family: var(--font-heading);
   font-weight: 800;
   font-size: 1.35rem;
-  color: var(--dark-900);
+  color: var(--white);
   letter-spacing: -0.03em;
 }
 
@@ -330,13 +332,13 @@ img, video {
 .nav-link {
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--slate-600);
+  color: var(--slate-300);
   position: relative;
   padding: 0.3rem 0;
 }
 
 .nav-link:hover, .nav-link.active {
-  color: var(--primary);
+  color: var(--white);
 }
 
 .nav-link::after {
@@ -355,6 +357,36 @@ img, video {
   width: 100%;
 }
 
+/* Creative Animated Gradient Button for "Let's Connect" */
+.nav-link.nav-btn-connect {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #ec4899 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+  color: var(--white) !important;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all var(--transition-normal);
+}
+
+.nav-link.nav-btn-connect::after {
+  display: none;
+}
+
+.nav-link.nav-btn-connect:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(236, 72, 153, 0.5), 0 0 20px rgba(37, 99, 235, 0.4);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -365,7 +397,7 @@ img, video {
   display: none;
   background: none;
   border: none;
-  color: var(--dark-900);
+  color: var(--white);
   cursor: pointer;
   padding: 0.5rem;
   border-radius: var(--radius-sm);
